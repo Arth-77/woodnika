@@ -143,7 +143,7 @@
   .swatch p{margin:6px 0 0;font-size:0.85rem;color:#6b5b49;}
 
   /* ---------- destacados ---------- */
-  .destacados{padding:64px 0;}
+  .destacados{display:none;}
   .sect-head{
     display:flex;justify-content:space-between;align-items:flex-end;
     margin-bottom:36px;gap:20px;flex-wrap:wrap;
@@ -203,8 +203,23 @@
   .galeria-card p{margin:6px 0 0;color:#6b5b49;font-size:.84rem;}
   .galeria-thumbs{display:flex;gap:5px;padding:7px;background:#faf8f3;overflow:hidden;}
   .galeria-thumbs img{width:42px;height:34px;object-fit:cover;border:1px solid var(--linea);}
+  .galeria-main{position:relative;}
+  .galeria-arrow{position:absolute;top:50%;transform:translateY(-50%);border:0;border-radius:50%;width:34px;height:34px;background:rgba(46,32,22,.78);color:#fff;font-size:1.2rem;cursor:pointer;z-index:2;}
+  .galeria-arrow.prev{left:10px;}.galeria-arrow.next{right:10px;}
+  .galeria-count{position:absolute;right:10px;bottom:10px;background:rgba(46,32,22,.72);color:#fff;font-size:.72rem;padding:4px 8px;border-radius:12px;z-index:2;}
+  .cat-detail{border-top:1px solid var(--linea);padding:0 4px;}
+  .cat-detail:last-child{border-bottom:1px solid var(--linea);}
+  .cat-detail summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:2.2fr 1.2fr 1fr auto;gap:16px;padding:18px 0;align-items:baseline;}
+  .cat-detail summary::-webkit-details-marker{display:none;}
+  .cat-detail summary:after{content:'+';font-size:1.2rem;color:var(--machiche);}
+  .cat-detail[open] summary:after{content:'−';}
+  .cat-detail .n{font-family:'Fraunces',serif;font-size:1.05rem;}.cat-detail .m,.cat-detail .d{font-size:.85rem;color:#6b5b49;}.cat-detail .p{font-family:'Fraunces',serif;color:var(--machiche);text-align:right;white-space:nowrap;}
+  .cat-detail-body{display:grid;grid-template-columns:180px 1fr;gap:18px;padding:0 0 18px;align-items:start;}
+  .cat-detail-body img,.cat-placeholder{width:180px;height:130px;object-fit:cover;background:#eee9df;border:1px solid var(--linea);}
+  .cat-placeholder{display:flex;align-items:center;justify-content:center;color:#9b8c7a;font-size:.8rem;text-align:center;padding:12px;}
+  .cat-detail-body p{margin:0;color:#6b5b49;font-size:.88rem;}
   @media (max-width:900px){.galeria-card{grid-column:span 6;}}
-  @media (max-width:600px){.galeria-card{grid-column:span 12;}.galeria-grid{gap:14px;}}
+  @media (max-width:600px){.galeria-card{grid-column:span 12;}.galeria-grid{gap:14px;}.cat-detail summary{grid-template-columns:1fr;gap:4px;}.cat-detail .p{text-align:left;}.cat-detail-body{grid-template-columns:1fr;}.cat-detail-body img,.cat-placeholder{width:100%;height:180px;}}
   @media (max-width:900px){.galeria-grid{grid-template-columns:repeat(3,1fr);}}
   @media (max-width:600px){.galeria-grid{grid-template-columns:repeat(2,1fr);gap:12px;}}
   @media (max-width:640px){
@@ -247,7 +262,7 @@
     <div class="logo">Woodnika</div>
     <ul class="navlinks">
       <li><a href="#maderas">Maderas</a></li>
-      <li><a href="#destacados">Piezas</a></li>
+      <li><a href="#galeria">Piezas</a></li>
       <li><a href="#catalogo">Catálogo</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
@@ -328,7 +343,7 @@
       </div>
       <div class="card c-span-4">
 <div class="imgbox">
-  <img src="imagenes/bandejadesa.webp" alt="Bandeja de desayuno">
+  <img src="imagenes/bandejateka4.webp" alt="Bandeja de desayuno">
 </div>        <div class="info">
           <div class="madera-tag">Madera de teka</div>
           <h3>Bandeja de desayuno</h3>
@@ -471,7 +486,6 @@ const grupos = [
   ['tablas-corte',['tabla-corte-1.webp','tabla-corte-2.webp','tabla-corte-3.webp']],
   ['combinacion-platos',['combinacion-platos-grandes-1.webp','combinacion-platos-grandes-2.webp']],
   ['referencias-pendientes',['pendientes/6platosmachiche.png','pendientes/machiche.jpeg','pendientes/machiche2.jpeg','pendientes/platomachiche9.jpeg','pendientes/WhatsApp Image 2026-11-24 at 5.04.04 PM (2).jpeg','pendientes/WhatsApp Image 2026-11-24 at 5.04.04 PM (3).jpeg','pendientes/WhatsApp Image 2026-11-24 at 5.04.05 PM (1).jpeg','pendientes/WhatsApp Image 2026-11-24 at 5.04.05 PM (2).jpeg','pendientes/WhatsApp Image 2026-11-24 at 5.04.06 PM (2).jpeg','pendientes/WhatsApp Image 2026-11-24 at 5.04.06 PM.jpeg']],
-  ['proceso',['tallado.webp']]
 ];
 const catalogo = {
   'platos-machiche':['Set de platos de machiche','Machiche','Seis platos artesanales y vistas complementarias de la veta natural.'],
@@ -483,9 +497,11 @@ const catalogo = {
   'tablas-corte':['Tablas de corte','Dzalam, yaxnic y ciricote','Tablas robustas para cortar, servir quesos o presentar botanas.'],
   'combinacion-platos':['Combinación de platos grandes','Maderas mixtas','Selección de piezas artesanales para servir y compartir.'],
   'referencias-pendientes':['Piezas adicionales del catálogo','Por confirmar','Fotografías agrupadas pendientes de confirmar por producto y tipo de madera.'],
-  'proceso':['Proceso de tallado','Taller Woodnika','Trabajo artesanal en torno y preparación de las piezas.']
 };
-document.getElementById('galeria-grid').innerHTML = grupos.map(([id,imgs]) => { const [nombre,madera,desc]=catalogo[id]; return `<article class="galeria-card"><div class="galeria-main"><img src="imagenes/${imgs[0]}" alt="${nombre} de ${madera}"></div><div class="galeria-thumbs">${imgs.slice(0,7).map(img => `<img src="imagenes/${img}" alt="Vista adicional de ${nombre}">`).join('')}</div><div class="galeria-info"><div class="galeria-madera">Madera de ${madera}</div><h3>${nombre}</h3><p>${desc}</p></div></article>`; }).join('');
+document.getElementById('galeria-grid').innerHTML = grupos.map(([id,imgs]) => { const [nombre,madera,desc]=catalogo[id]; return `<article class="galeria-card" data-images='${JSON.stringify(imgs)}'><div class="galeria-main"><button class="galeria-arrow prev" aria-label="Imagen anterior">‹</button><img src="imagenes/${imgs[0]}" alt="${nombre} de ${madera}"><button class="galeria-arrow next" aria-label="Siguiente imagen">›</button><span class="galeria-count">1 / ${imgs.length}</span></div><div class="galeria-thumbs">${imgs.slice(0,7).map((img,i) => `<img src="imagenes/${img}" data-index="${i}" alt="Vista adicional de ${nombre}">`).join('')}</div><div class="galeria-info"><div class="galeria-madera">Madera de ${madera}</div><h3>${nombre}</h3><p>${desc}</p></div></article>`; }).join('');
+document.querySelectorAll('.galeria-card').forEach(card => { const imgs=JSON.parse(card.dataset.images), main=card.querySelector('.galeria-main img'), count=card.querySelector('.galeria-count'); let current=0; const show=i=>{current=(i+imgs.length)%imgs.length; main.src='imagenes/'+imgs[current]; count.textContent=`${current+1} / ${imgs.length}`;}; card.querySelector('.prev').addEventListener('click',()=>show(current-1)); card.querySelector('.next').addEventListener('click',()=>show(current+1)); card.querySelectorAll('.galeria-thumbs img').forEach(t=>t.addEventListener('click',()=>show(Number(t.dataset.index)))); });
+const referencias={'Set de platos planos':'imagenes/platoplano.webp','Set de platos pequeños':'imagenes/6platosmachiche.webp','Set de platos hondos':'','Salsero doble':'','Frutero rústico':'','Bandeja de desayuno':'imagenes/bandejateka4.webp','Tabla de corte':'imagenes/tabla-corte-1.webp','Tortillero':'','Vasos':'','Vasos tequileros':'','Vasos medianos':'','Tazón':'imagenes/tazon-chactevita-mediano-1.webp','Bandeja para botana':'','Platos botaneros':'imagenes/plato-botanero-caoba-1.webp','Plato plano mediano':'imagenes/plato-dzalam-mediano-1.webp'};
+document.querySelectorAll('.cat-row').forEach(row=>{const c=[...row.children];const name=c[0].textContent.trim();const details=document.createElement('details');details.className='cat-detail';details.innerHTML=`<summary>${c.map(x=>x.outerHTML).join('')}</summary><div class="cat-detail-body">${referencias[name]?`<img src="${referencias[name]}" alt="Imagen de referencia de ${name}">`:'<div class="cat-placeholder">Imagen de referencia pendiente</div>'}<p>Consulta disponibilidad, medidas y acabados de esta pieza directamente con Woodnika.</p></div>`;row.replaceWith(details);});
 </script>
 
 </body>
