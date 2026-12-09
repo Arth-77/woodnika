@@ -13,18 +13,18 @@
 <meta property="og:url" content="https://woodnika.vercel.app/">
 <meta property="og:title" content="Woodnika — Madera tallada a mano">
 <meta property="og:description" content="Platos, bandejas y vasos tallados a mano en maderas tropicales de la península.">
-<meta property="og:image" content="https://woodnika.vercel.app/imagenes/tallado2.jpg">
-<meta property="og:image:secure_url" content="https://woodnika.vercel.app/imagenes/tallado2.jpg">
+<meta property="og:image" content="https://woodnika.vercel.app/imagenes/tallado.webp">
+<meta property="og:image:secure_url" content="https://woodnika.vercel.app/imagenes/tallado.webp">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="610">
 <meta property="og:image:alt" content="Tallado artesanal de madera en el torno">
-<link rel="image_src" href="https://woodnika.vercel.app/imagenes/tallado2.jpg">
+<link rel="image_src" href="https://woodnika.vercel.app/imagenes/tallado.webp">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Woodnika — Madera tallada a mano">
 <meta name="twitter:description" content="Platos, bandejas y vasos tallados a mano en maderas tropicales de la península.">
-<meta name="twitter:image" content="https://woodnika.vercel.app/imagenes/tallado2.jpg">
+<meta name="twitter:image" content="https://woodnika.vercel.app/imagenes/tallado.webp">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -191,6 +191,15 @@
   .cat-row .m{font-size:0.85rem;color:#6b5b49;}
   .cat-row .d{font-size:0.85rem;color:#8a7a68;}
   .cat-row .p{font-family:'Fraunces',serif;color:var(--machiche);text-align:right;white-space:nowrap;}
+  .galeria{padding:64px 0;background:#fff;}
+  .galeria-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .galeria-card{border:1px solid var(--linea);background:#fff;overflow:hidden;}
+  .galeria-card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--hueso);}
+  .galeria-card .galeria-info{padding:14px 15px 16px;}
+  .galeria-card h3{font-family:'Work Sans',sans-serif;font-size:.98rem;}
+  .galeria-card p{margin:5px 0 0;color:#6b5b49;font-size:.82rem;}
+  @media (max-width:900px){.galeria-grid{grid-template-columns:repeat(3,1fr);}}
+  @media (max-width:600px){.galeria-grid{grid-template-columns:repeat(2,1fr);gap:12px;}}
   @media (max-width:640px){
     .cat-row{grid-template-columns:1fr;gap:4px;padding:16px 4px;}
     .cat-row .p{text-align:left;}
@@ -240,7 +249,7 @@
 </header>
 
 <section class="hero">
-  <img src="imagenes/tallado.jpg" alt="Tallado artesanal de madera">
+  <img src="imagenes/tallado.webp" alt="Tallado artesanal de madera">
   <div class="hero-copy">
     <h1>Cada pieza sale de un tronco, no de un molde</h1>
     <p>Platos, bandejas y vasos tallados a mano en maderas tropicales de la península — machiche, chactevita, dzalam, teka y más.</p>
@@ -275,7 +284,7 @@
     </div>
     <div class="grid-productos">
       <div class="card c-span-7">
-        <div class="imgbox"><img src="https://vmnknf-vj.myshopify.com/cdn/shop/files/platoplano.png?v=1788977908&width=1200" alt="Set de platos planos de machiche"></div>
+        <div class="imgbox"><img src="imagenes/platoplano.webp" alt="Set de platos planos de machiche"></div>
         <div class="info">
           <div class="madera-tag">Madera de machiche</div>
           <h3>Set de platos planos artesanales</h3>
@@ -284,7 +293,7 @@
         </div>
       </div>
       <div class="card c-span-5">
-        <div class="imgbox"><img src="https://vmnknf-vj.myshopify.com/cdn/shop/files/6platos.png?v=1788978213&width=1200" alt="Set de platos planos pequeños"></div>
+        <div class="imgbox"><img src="imagenes/6platosmachiche.webp" alt="Set de seis platos de machiche"></div>
         <div class="info">
           <div class="madera-tag">Madera de machiche</div>
           <h3>Set de platos pequeños</h3>
@@ -293,7 +302,7 @@
         </div>
       </div>
       <div class="card c-span-4">
-        <div class="imgbox"><img src="https://vmnknf-vj.myshopify.com/cdn/shop/files/platohondo_6749ed1b-7bd7-427c-bc64-f20c08e52801.png?v=1788987042&width=1200" alt="Plato botanero de caoba"></div>
+        <div class="imgbox"><img src="imagenes/plato-botanero-caoba-1.webp" alt="Plato botanero de caoba"></div>
         <div class="info">
           <div class="madera-tag">Madera de caoba</div>
           <h3>Plato botanero</h3>
@@ -302,7 +311,7 @@
         </div>
       </div>
       <div class="card c-span-4">
-        <div class="imgbox"><img src="https://vmnknf-vj.myshopify.com/cdn/shop/files/plato.png?v=1788987015&width=1200" alt="Plato redondo tallado"></div>
+        <div class="imgbox"><img src="imagenes/plato-dzalam-grande-1.webp" alt="Plato redondo de dzalam"></div>
         <div class="info">
           <div class="madera-tag">Madera de dzalam</div>
           <h3>Plato plano mediano</h3>
@@ -321,6 +330,13 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="galeria" id="galeria">
+  <div class="wrap">
+    <div class="sect-head"><h2>Galería de piezas</h2><p>Cada fotografía corresponde a una pieza del taller, con su nombre, madera y descripción.</p></div>
+    <div class="galeria-grid" id="galeria-grid"></div>
   </div>
 </section>
 
@@ -360,7 +376,7 @@
       <p>Por eso ninguna pieza es idéntica a otra: es madera viva, no una réplica de fábrica.</p>
     </div>
     <div class="imgbox">
-      <img src="https://vmnknf-vj.myshopify.com/cdn/shop/files/WhatsApp_Image_2026-09-09_at_12.11.17_PM_e14ca790-9079-4575-a0e4-59f96f0c91a8.png?v=1788975064&width=1200" alt="Proceso de tallado a mano">
+      <img src="imagenes/tallado.webp" alt="Proceso de tallado a mano en torno">
     </div>
   </div>
 </section>
@@ -383,6 +399,43 @@
     <span>Producto 100% artesanal · Envíos a todo México</span>
   </div>
 </footer>
+
+<script>
+const piezas = [
+['6platosmachiche.webp','Set de seis platos','Machiche','Seis platos planos con veta profunda y bordes redondeados.'],
+['plato-machiche-grande-1.webp','Plato grande artesanal','Machiche','Pieza amplia de tono oscuro, ideal para servir al centro.'],
+['plato-machiche-grande-2.webp','Plato grande con albura','Machiche','Contraste natural entre la albura clara y la veta rojiza.'],
+['plato-dzalam-grande-1.webp','Plato grande','Dzalam','Plato redondo de veta cálida y marcada, pulido a mano.'],
+['plato-dzalam-grande-2.webp','Plato grande de veta','Dzalam','Diseño orgánico que conserva el dibujo natural de la madera.'],
+['plato-dzalam-grande-3.webp','Plato grande bicolor','Dzalam','Pieza con contraste natural entre tonos claros y oscuros.'],
+['plato-dzalam-mediano-1.webp','Plato mediano','Dzalam','Tamaño versátil para entradas, postres o botanas.'],
+['plato-dzalam-mediano-2.webp','Plato mediano de veta','Dzalam','Superficie suave con vetas diagonales y acabado protector.'],
+['plato-dzalam-mediano-3.webp','Plato mediano oscuro','Dzalam','Veta intensa y borde elevado para servir con seguridad.'],
+['plato-dzalam-mediano-4.webp','Plato mediano natural','Dzalam','Cada pieza muestra variaciones únicas de color y dibujo.'],
+['plato-dzalam-mediano-5.webp','Plato mediano cálido','Dzalam','Forma redonda y acabado satinado para uso diario.'],
+['plato-dzalam-mediano-6.webp','Plato mediano rústico','Dzalam','Pieza artesanal con borde suavemente curvado.'],
+['plato-dzalam-mediano-7.webp','Plato mediano claro','Dzalam','Tono dorado y veta viva para presentaciones.'],
+['plato-botanero-caoba-1.webp','Plato botanero','Caoba','Tono rojizo profundo para botanas, dips o postres.'],
+['plato-caoba-2.webp','Plato de caoba','Caoba','Pieza compacta con acabado pulido y color uniforme.'],
+['bandeja-teka-1.webp','Bandeja de desayuno','Teka','Bandeja rectangular con asas laterales y bordes elevados.'],
+['bandeja-teka-2.webp','Bandeja de servicio','Teka','Superficie amplia y resistente para desayunos o bebidas.'],
+['bandejateka4.webp','Bandeja de teka','Teka','Bandeja artesanal con acabado brillante y veta marcada.'],
+['tazon-chactevita-mediano-1.webp','Tazón mediano','Chactevita','Tazón profundo de forma redondeada y tono cálido.'],
+['tazon-chactevita-mediano-2.webp','Tazón mediano en uso','Chactevita','Vista de la capacidad y acabado interior de la pieza.'],
+['tazon-chactevita-mediano-3.webp','Tazón mediano lateral','Chactevita','Perfil redondeado que muestra el grosor y la veta.'],
+['tazochactevitamediano4.jpeg','Tazón artesanal','Chactevita','Pieza torneada con exterior suave y acabado protector.'],
+['tazonchactevitamediano2.jpeg','Tazón de chactevita','Chactevita','Veta dorada y forma orgánica para servir o decorar.'],
+['tazonchactevitamediano3.jpeg','Tazón de uso diario','Chactevita','Tazón ligero, cálido al tacto y único por su veta.'],
+['tazonmediano.jpeg','Tazón mediano','Chactevita','Cuenco práctico para fruta, botanas o postres.'],
+['tabla-corte-1.webp','Tabla de corte','Dzalam, yaxnic y ciricote','Tabla robusta para cocina, con combinación de maderas.'],
+['tabla-corte-2.webp','Tabla de corte artesanal','Dzalam, yaxnic y ciricote','Superficie amplia con veta natural y bordes suavizados.'],
+['tabla-corte-3.webp','Tabla para servir','Dzalam, yaxnic y ciricote','Para cortar, servir quesos o presentar botanas.'],
+['platoplano.webp','Plato plano','Machiche','Plato de servicio con acabado liso y veta profunda.'],
+['platohondo_.webp','Plato hondo','Chactevita','Forma profunda para sopas, ensaladas o preparaciones líquidas.'],
+['tallado.webp','Proceso de tallado','Taller Woodnika','Imagen del trabajo artesanal en torno.']
+];
+document.getElementById('galeria-grid').innerHTML = piezas.map(([img,nombre,madera,desc]) => `<article class="galeria-card"><img src="imagenes/${img}" alt="${nombre} de ${madera}"><div class="galeria-info"><h3>${nombre}</h3><p><strong>${madera}</strong> · ${desc}</p></div></article>`).join('');
+</script>
 
 </body>
 </html>
