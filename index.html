@@ -218,6 +218,10 @@
   .cat-detail-body img,.cat-placeholder{width:180px;height:130px;object-fit:cover;background:#eee9df;border:1px solid var(--linea);}
   .cat-placeholder{display:flex;align-items:center;justify-content:center;color:#9b8c7a;font-size:.8rem;text-align:center;padding:12px;}
   .cat-detail-body p{margin:0;color:#6b5b49;font-size:.88rem;}
+  .catalogo .sect-head{cursor:pointer;user-select:none;}
+  .catalogo .sect-head h2:after{content:'＋';font-family:'Work Sans',sans-serif;font-size:1.1rem;color:var(--machiche);margin-left:14px;vertical-align:middle;}
+  .catalogo.is-open .sect-head h2:after{content:'－';}
+  .catalogo:not(.is-open) .cat-list{display:none;}
   @media (max-width:1000px){.galeria-card{grid-column:span 4;}}
   @media (max-width:760px){.galeria-card{grid-column:span 6;}}
   @media (max-width:600px){.galeria-card{grid-column:span 12;}.galeria-grid{gap:14px;}.cat-detail summary{grid-template-columns:1fr;gap:4px;}.cat-detail .p{text-align:left;}.cat-detail-body{grid-template-columns:1fr;}.cat-detail-body img,.cat-placeholder{width:100%;height:180px;}}
@@ -503,6 +507,8 @@ document.getElementById('galeria-grid').innerHTML = grupos.map(([id,imgs]) => { 
 document.querySelectorAll('.galeria-card').forEach(card => { const imgs=JSON.parse(card.dataset.images), main=card.querySelector('.galeria-main img'), count=card.querySelector('.galeria-count'); let current=0; const show=i=>{current=(i+imgs.length)%imgs.length; main.src='imagenes/'+imgs[current]; count.textContent=`${current+1} / ${imgs.length}`;}; card.querySelector('.prev').addEventListener('click',()=>show(current-1)); card.querySelector('.next').addEventListener('click',()=>show(current+1)); card.querySelectorAll('.galeria-thumbs img').forEach(t=>t.addEventListener('click',()=>show(Number(t.dataset.index)))); });
 const referencias={'Set de platos planos':'imagenes/platoplano.webp','Set de platos pequeños':'imagenes/6platosmachiche.webp','Set de platos hondos':'','Salsero doble':'','Frutero rústico':'','Bandeja de desayuno':'imagenes/bandejateka4.webp','Tabla de corte':'imagenes/tabla-corte-1.webp','Tortillero':'','Vasos':'','Vasos tequileros':'','Vasos medianos':'','Tazón':'imagenes/tazon-chactevita-mediano-1.webp','Bandeja para botana':'','Platos botaneros':'imagenes/plato-botanero-caoba-1.webp','Plato plano mediano':'imagenes/plato-dzalam-mediano-1.webp'};
 document.querySelectorAll('.cat-row').forEach(row=>{const c=[...row.children];const name=c[0].textContent.trim();const details=document.createElement('details');details.className='cat-detail';details.innerHTML=`<summary>${c.map(x=>x.outerHTML).join('')}</summary><div class="cat-detail-body">${referencias[name]?`<img src="${referencias[name]}" alt="Imagen de referencia de ${name}">`:'<div class="cat-placeholder">Imagen de referencia pendiente</div>'}<p>Consulta disponibilidad, medidas y acabados de esta pieza directamente con Woodnika.</p></div>`;row.replaceWith(details);});
+const catalogoSection=document.querySelector('.catalogo');
+catalogoSection.querySelector('.sect-head').addEventListener('click',()=>catalogoSection.classList.toggle('is-open'));
 </script>
 
 </body>
