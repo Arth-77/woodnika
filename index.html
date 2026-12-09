@@ -201,6 +201,8 @@
   .galeria-card .galeria-madera{font-size:.75rem;color:var(--machiche);margin-bottom:6px;}
   .galeria-card h3{font-family:'Work Sans',sans-serif;font-size:1.02rem;}
   .galeria-card p{margin:6px 0 0;color:#6b5b49;font-size:.84rem;}
+  .galeria-precio{margin-top:12px;font-family:'Fraunces',serif;font-size:1.08rem;color:var(--machiche);}
+  .galeria-placeholder{height:100%;min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;color:#9b8c7a;padding:24px;font-size:.85rem;}
   .galeria-thumbs{display:flex;gap:5px;padding:7px;background:#faf8f3;overflow:hidden;}
   .galeria-thumbs img{width:42px;height:34px;object-fit:cover;border:1px solid var(--linea);}
   .galeria-main{position:relative;}
@@ -381,10 +383,10 @@
       <div class="cat-row"><div class="n">Frutero rústico</div><div class="m">Dzalam</div><div class="d">Forma ovalada</div><div class="p">$300</div></div>
       <div class="cat-row"><div class="n">Bandeja de desayuno</div><div class="m">Teka</div><div class="d">Asas laterales</div><div class="p">$1,300</div></div>
       <div class="cat-row"><div class="n">Bandeja de desayuno</div><div class="m">Zapote</div><div class="d">2 disponibles</div><div class="p">$1,300 c/u</div></div>
-      <div class="cat-row"><div class="n">Tabla de corte</div><div class="m">Zalam, yaxnic y ciricote</div><div class="d">4 disponibles</div><div class="p">$1,000 c/u</div></div>
+      <div class="cat-row"><div class="n">Tabla de corte</div><div class="m">Dzalam, yaxnic y ciricote</div><div class="d">4 disponibles</div><div class="p">$1,000 c/u</div></div>
       <div class="cat-row"><div class="n">Tortillero</div><div class="m">Chactevita</div><div class="d">Cilíndrico</div><div class="p">$350 – $400</div></div>
       <div class="cat-row"><div class="n">Vasos</div><div class="m">Yaxnic y cedro</div><div class="d">Pieza única</div><div class="p">$250 c/u</div></div>
-      <div class="cat-row"><div class="n">Vasos tequileros</div><div class="m">Zalam</div><div class="d">Forma cónica</div><div class="p">$130 c/u</div></div>
+      <div class="cat-row"><div class="n">Vasos tequileros</div><div class="m">Dzalam</div><div class="d">Forma cónica</div><div class="p">$130 c/u</div></div>
       <div class="cat-row"><div class="n">Vasos medianos</div><div class="m">Ciricote</div><div class="d">Individual o paquete de 4</div><div class="p">$215 c/u · $820 paquete</div></div>
       <div class="cat-row"><div class="n">Tazón</div><div class="m">Chactevita</div><div class="d">Forma redondeada</div><div class="p">$350</div></div>
       <div class="cat-row"><div class="n">Bandeja para botana</div><div class="m">Dzalam</div><div class="d">Rectangular</div><div class="p">$430</div></div>
@@ -482,7 +484,9 @@ const piezas = [
 ['tallado.webp','Proceso de tallado','Taller Woodnika','Imagen del trabajo artesanal en torno.']
 ];
 const grupos = [
-  ['platos-machiche',['6platosmachiche.webp','plato-machiche-grande-1.webp','plato-machiche-grande-2.webp','plato-machiche-grande-3.webp','platoplano.webp']],
+  ['set-platos-machiche',['6platosmachiche.webp','pendientes/6platosmachiche.png']],
+  ['plato-machiche-grande',['plato-machiche-grande-1.webp','plato-machiche-grande-2.webp','plato-machiche-grande-3.webp']],
+  ['plato-machiche-individual',['platoplano.webp']],
   ['platos-dzalam-grandes',['plato-dzalam-grande-1.webp','plato-dzalam-grande-2.webp','plato-dzalam-grande-3.webp']],
   ['platos-dzalam-medianos',['plato-dzalam-mediano-1.webp','plato-dzalam-mediano-2.webp','plato-dzalam-mediano-3.webp','plato-dzalam-mediano-4.webp','plato-dzalam-mediano-5.webp','plato-dzalam-mediano-6.webp','plato-dzalam-mediano-7.webp','plato.webp']],
   ['platos-caoba',['plato-botanero-caoba-1.webp','plato-caoba-2.webp']],
@@ -490,21 +494,32 @@ const grupos = [
   ['tazones-chactevita',['tazon-chactevita-mediano-1.webp','tazon-chactevita-mediano-2.webp','tazon-chactevita-mediano-3.webp','listos/tazochactevitamediano4.jpeg','listos/tazonchactevitamediano2.jpeg','listos/tazonchactevitamediano3.jpeg','pendientes/tazonmediano.jpeg']],
   ['tablas-corte',['tabla-corte-1.webp','tabla-corte-2.webp','tabla-corte-3.webp']],
   ['combinacion-platos',['combinacion-platos-grandes-1.webp','combinacion-platos-grandes-2.webp']],
-  ['referencias-pendientes',['pendientes/6platosmachiche.png','pendientes/machiche.jpeg','pendientes/machiche2.jpeg','pendientes/platomachiche9.jpeg','pendientes/WhatsApp Image 2026-11-24 at 5.04.04 PM (2).jpeg','pendientes/WhatsApp Image 2026-11-24 at 5.04.04 PM (3).jpeg','pendientes/WhatsApp Image 2026-11-24 at 5.04.05 PM (1).jpeg','pendientes/WhatsApp Image 2026-11-24 at 5.04.05 PM (2).jpeg','pendientes/WhatsApp Image 2026-11-24 at 5.04.06 PM (2).jpeg','pendientes/WhatsApp Image 2026-11-24 at 5.04.06 PM.jpeg']],
+  ['platos-hondos',['platohondo_.webp']],
+  ['salsero-doble',[]],['frutero-rustico',[]],['tortillero',[]],['vasos',[]],['vasos-tequileros',[]],['vasos-medianos',[]],['bandeja-botana',[]],['bandeja-zapote',[]]
 ];
 const catalogo = {
-  'platos-machiche':['Set de platos de machiche','Machiche','Seis platos artesanales y vistas complementarias de la veta natural.'],
-  'platos-dzalam-grandes':['Platos grandes de dzalam','Dzalam','Platos de servicio con veta cálida, bordes redondeados y acabado pulido.'],
-  'platos-dzalam-medianos':['Platos medianos de dzalam','Dzalam','Colección de platos versátiles para entradas, postres y botanas.'],
-  'platos-caoba':['Platos botaneros de caoba','Caoba','Piezas de tono rojizo profundo para botanas, dips o postres.'],
-  'bandejas-teka':['Bandejas de teka','Teka','Bandejas de servicio con asas, bordes elevados y acabado brillante.'],
-  'tazones-chactevita':['Tazones de chactevita','Chactevita','Tazones torneados de forma redondeada para servir o decorar.'],
-  'tablas-corte':['Tablas de corte','Dzalam, yaxnic y ciricote','Tablas robustas para cortar, servir quesos o presentar botanas.'],
-  'combinacion-platos':['Combinación de platos grandes','Maderas mixtas','Selección de piezas artesanales para servir y compartir.'],
-  'referencias-pendientes':['Piezas adicionales del catálogo','Por confirmar','Fotografías agrupadas pendientes de confirmar por producto y tipo de madera.'],
+  'set-platos-machiche':['Set de seis platos','Machiche','Seis platos artesanales con veta natural.','$2,100 MXN · $350 c/u'],
+  'plato-machiche-grande':['Platos grandes','Machiche','Piezas amplias con veta profunda y bordes redondeados.','Precio por confirmar'],
+  'plato-machiche-individual':['Plato plano individual','Machiche','Plato de servicio con acabado liso y veta profunda.','Precio por confirmar'],
+  'platos-dzalam-grandes':['Platos grandes de dzalam','Dzalam','Platos de servicio con veta cálida, bordes redondeados y acabado pulido.','Precio por confirmar'],
+  'platos-dzalam-medianos':['Platos medianos de dzalam','Dzalam','Colección de platos versátiles para entradas, postres y botanas.','$300 MXN c/u'],
+  'platos-caoba':['Platos botaneros de caoba','Caoba','Piezas de tono rojizo profundo para botanas, dips o postres.','$190 MXN c/u'],
+  'bandejas-teka':['Bandejas de teka','Teka','Bandejas de servicio con asas y bordes elevados.','$1,300 MXN'],
+  'tazones-chactevita':['Tazones de chactevita','Chactevita','Tazones torneados de forma redondeada para servir o decorar.','$350 MXN'],
+  'tablas-corte':['Tablas de corte','Dzalam, yaxnic y ciricote','Tablas robustas para cortar, servir quesos o presentar botanas.','$1,000 MXN c/u'],
+  'combinacion-platos':['Combinación de platos grandes','Madera por confirmar','Selección de piezas artesanales; composición exacta por confirmar.','Precio por confirmar'],
+  'platos-hondos':['Set de platos hondos','Chactevita','Platos hondos para sopas, ensaladas o preparaciones líquidas.','$1,600 MXN · $400 c/u'],
+  'salsero-doble':['Salsero doble','Dzalam','Pieza doble para servir salsas o acompañamientos.','$200 MXN'],
+  'frutero-rustico':['Frutero rústico','Dzalam','Pieza ovalada para fruta o decoración.','$300 MXN'],
+  'tortillero':['Tortillero','Chactevita','Pieza cilíndrica para conservar y servir tortillas.','$350–$400 MXN'],
+  'vasos':['Vasos','Yaxnic y cedro','Vasos artesanales de tono claro.','$250 MXN c/u'],
+  'vasos-tequileros':['Vasos tequileros','Dzalam','Vasos de forma cónica para servir tequila.','$130 MXN c/u'],
+  'vasos-medianos':['Vasos medianos','Ciricote','Vasos individuales o en paquete de cuatro.','$215 MXN c/u · $820 paquete'],
+  'bandeja-botana':['Bandeja para botana','Dzalam','Bandeja rectangular para servir botanas.','$430 MXN'],
+  'bandeja-zapote':['Bandeja de desayuno','Zapote','Bandeja con asas laterales; fotografía pendiente.','$1,300 MXN c/u'],
 };
-document.getElementById('galeria-grid').innerHTML = grupos.map(([id,imgs]) => { const [nombre,madera,desc]=catalogo[id]; return `<article class="galeria-card" data-images='${JSON.stringify(imgs)}'><div class="galeria-main"><button class="galeria-arrow prev" aria-label="Imagen anterior">‹</button><img src="imagenes/${imgs[0]}" alt="${nombre} de ${madera}"><button class="galeria-arrow next" aria-label="Siguiente imagen">›</button><span class="galeria-count">1 / ${imgs.length}</span></div><div class="galeria-thumbs">${imgs.slice(0,7).map((img,i) => `<img src="imagenes/${img}" data-index="${i}" alt="Vista adicional de ${nombre}">`).join('')}</div><div class="galeria-info"><div class="galeria-madera">Madera de ${madera}</div><h3>${nombre}</h3><p>${desc}</p></div></article>`; }).join('');
-document.querySelectorAll('.galeria-card').forEach(card => { const imgs=JSON.parse(card.dataset.images), main=card.querySelector('.galeria-main img'), count=card.querySelector('.galeria-count'); let current=0; const show=i=>{current=(i+imgs.length)%imgs.length; main.src='imagenes/'+imgs[current]; count.textContent=`${current+1} / ${imgs.length}`;}; card.querySelector('.prev').addEventListener('click',()=>show(current-1)); card.querySelector('.next').addEventListener('click',()=>show(current+1)); card.querySelectorAll('.galeria-thumbs img').forEach(t=>t.addEventListener('click',()=>show(Number(t.dataset.index)))); });
+document.getElementById('galeria-grid').innerHTML = grupos.map(([id,imgs]) => { const [nombre,madera,desc,precio]=catalogo[id]; const has=imgs.length>0; return `<article class="galeria-card" data-images='${JSON.stringify(imgs)}'><div class="galeria-main">${has?`<button class="galeria-arrow prev" aria-label="Imagen anterior">‹</button><img src="imagenes/${imgs[0]}" alt="${nombre} de ${madera}"><button class="galeria-arrow next" aria-label="Siguiente imagen">›</button><span class="galeria-count">1 / ${imgs.length}</span>`:'<div class="galeria-placeholder">Fotografía de referencia pendiente</div>'}</div>${has?`<div class="galeria-thumbs">${imgs.slice(0,7).map((img,i) => `<img src="imagenes/${img}" data-index="${i}" alt="Vista adicional de ${nombre}">`).join('')}</div>`:''}<div class="galeria-info"><div class="galeria-madera">Madera de ${madera}</div><h3>${nombre}</h3><p>${desc}</p><div class="galeria-precio">${precio}</div></div></article>`; }).join('');
+document.querySelectorAll('.galeria-card').forEach(card => { const imgs=JSON.parse(card.dataset.images); if(!imgs.length) return; const main=card.querySelector('.galeria-main img'), count=card.querySelector('.galeria-count'); let current=0; const show=i=>{current=(i+imgs.length)%imgs.length; main.src='imagenes/'+imgs[current]; count.textContent=`${current+1} / ${imgs.length}`;}; card.querySelector('.prev').addEventListener('click',()=>show(current-1)); card.querySelector('.next').addEventListener('click',()=>show(current+1)); card.querySelectorAll('.galeria-thumbs img').forEach(t=>t.addEventListener('click',()=>show(Number(t.dataset.index)))); });
 const referencias={'Set de platos planos':'imagenes/platoplano.webp','Set de platos pequeños':'imagenes/6platosmachiche.webp','Set de platos hondos':'','Salsero doble':'','Frutero rústico':'','Bandeja de desayuno':'imagenes/bandejateka4.webp','Tabla de corte':'imagenes/tabla-corte-1.webp','Tortillero':'','Vasos':'','Vasos tequileros':'','Vasos medianos':'','Tazón':'imagenes/tazon-chactevita-mediano-1.webp','Bandeja para botana':'','Platos botaneros':'imagenes/plato-botanero-caoba-1.webp','Plato plano mediano':'imagenes/plato-dzalam-mediano-1.webp'};
 document.querySelectorAll('.cat-row').forEach(row=>{const c=[...row.children];const name=c[0].textContent.trim();const details=document.createElement('details');details.className='cat-detail';details.innerHTML=`<summary>${c.map(x=>x.outerHTML).join('')}</summary><div class="cat-detail-body">${referencias[name]?`<img src="${referencias[name]}" alt="Imagen de referencia de ${name}">`:'<div class="cat-placeholder">Imagen de referencia pendiente</div>'}<p>Consulta disponibilidad, medidas y acabados de esta pieza directamente con Woodnika.</p></div>`;row.replaceWith(details);});
 const catalogoSection=document.querySelector('.catalogo');
