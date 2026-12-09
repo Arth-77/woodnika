@@ -191,13 +191,20 @@
   .cat-row .m{font-size:0.85rem;color:#6b5b49;}
   .cat-row .d{font-size:0.85rem;color:#8a7a68;}
   .cat-row .p{font-family:'Fraunces',serif;color:var(--machiche);text-align:right;white-space:nowrap;}
-  .galeria{padding:64px 0;background:#fff;}
-  .galeria-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
-  .galeria-card{border:1px solid var(--linea);background:#fff;overflow:hidden;}
-  .galeria-card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--hueso);}
-  .galeria-card .galeria-info{padding:14px 15px 16px;}
-  .galeria-card h3{font-family:'Work Sans',sans-serif;font-size:.98rem;}
-  .galeria-card p{margin:5px 0 0;color:#6b5b49;font-size:.82rem;}
+  .galeria{padding:64px 0;background:var(--hueso);}
+  .galeria-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;}
+  .galeria-card{grid-column:span 4;border:1px solid var(--linea);background:#fff;overflow:hidden;display:flex;flex-direction:column;}
+  .galeria-card .galeria-main{aspect-ratio:4/3;overflow:hidden;background:var(--hueso);}
+  .galeria-card .galeria-main img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .galeria-card:hover .galeria-main img{transform:scale(1.04);}
+  .galeria-card .galeria-info{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1;}
+  .galeria-card .galeria-madera{font-size:.75rem;color:var(--machiche);margin-bottom:6px;}
+  .galeria-card h3{font-family:'Work Sans',sans-serif;font-size:1.02rem;}
+  .galeria-card p{margin:6px 0 0;color:#6b5b49;font-size:.84rem;}
+  .galeria-thumbs{display:flex;gap:5px;padding:7px;background:#faf8f3;overflow:hidden;}
+  .galeria-thumbs img{width:42px;height:34px;object-fit:cover;border:1px solid var(--linea);}
+  @media (max-width:900px){.galeria-card{grid-column:span 6;}}
+  @media (max-width:600px){.galeria-card{grid-column:span 12;}.galeria-grid{gap:14px;}}
   @media (max-width:900px){.galeria-grid{grid-template-columns:repeat(3,1fr);}}
   @media (max-width:600px){.galeria-grid{grid-template-columns:repeat(2,1fr);gap:12px;}}
   @media (max-width:640px){
@@ -454,7 +461,31 @@ const piezas = [
 ['pendientes/ChatGPT Image 9 sept 2026, 01_39_12 p.m..png','Referencia de producto','Madera por confirmar','Imagen adicional conservada en el catálogo.'],
 ['tallado.webp','Proceso de tallado','Taller Woodnika','Imagen del trabajo artesanal en torno.']
 ];
-document.getElementById('galeria-grid').innerHTML = piezas.map(([img,nombre,madera,desc]) => `<article class="galeria-card"><img src="imagenes/${img}" alt="${nombre} de ${madera}"><div class="galeria-info"><h3>${nombre}</h3><p><strong>${madera}</strong> · ${desc}</p></div></article>`).join('');
+const grupos = [
+  ['platos-machiche',['6platosmachiche.webp','plato-machiche-grande-1.webp','plato-machiche-grande-2.webp','plato-machiche-grande-3.webp','platoplano.webp']],
+  ['platos-dzalam-grandes',['plato-dzalam-grande-1.webp','plato-dzalam-grande-2.webp','plato-dzalam-grande-3.webp']],
+  ['platos-dzalam-medianos',['plato-dzalam-mediano-1.webp','plato-dzalam-mediano-2.webp','plato-dzalam-mediano-3.webp','plato-dzalam-mediano-4.webp','plato-dzalam-mediano-5.webp','plato-dzalam-mediano-6.webp','plato-dzalam-mediano-7.webp','plato.webp']],
+  ['platos-caoba',['plato-botanero-caoba-1.webp','plato-caoba-2.webp']],
+  ['bandejas-teka',['bandeja-teka-1.webp','bandeja-teka-2.webp','bandejateka4.webp']],
+  ['tazones-chactevita',['tazon-chactevita-mediano-1.webp','tazon-chactevita-mediano-2.webp','tazon-chactevita-mediano-3.webp','listos/tazochactevitamediano4.jpeg','listos/tazonchactevitamediano2.jpeg','listos/tazonchactevitamediano3.jpeg','pendientes/tazonmediano.jpeg']],
+  ['tablas-corte',['tabla-corte-1.webp','tabla-corte-2.webp','tabla-corte-3.webp']],
+  ['combinacion-platos',['combinacion-platos-grandes-1.webp','combinacion-platos-grandes-2.webp']],
+  ['referencias-pendientes',['pendientes/6platosmachiche.png','pendientes/machiche.jpeg','pendientes/machiche2.jpeg','pendientes/platomachiche9.jpeg','pendientes/WhatsApp Image 2026-11-24 at 5.04.04 PM (2).jpeg','pendientes/WhatsApp Image 2026-11-24 at 5.04.04 PM (3).jpeg','pendientes/WhatsApp Image 2026-11-24 at 5.04.05 PM (1).jpeg','pendientes/WhatsApp Image 2026-11-24 at 5.04.05 PM (2).jpeg','pendientes/WhatsApp Image 2026-11-24 at 5.04.06 PM (2).jpeg','pendientes/WhatsApp Image 2026-11-24 at 5.04.06 PM.jpeg']],
+  ['proceso',['tallado.webp']]
+];
+const catalogo = {
+  'platos-machiche':['Set de platos de machiche','Machiche','Seis platos artesanales y vistas complementarias de la veta natural.'],
+  'platos-dzalam-grandes':['Platos grandes de dzalam','Dzalam','Platos de servicio con veta cálida, bordes redondeados y acabado pulido.'],
+  'platos-dzalam-medianos':['Platos medianos de dzalam','Dzalam','Colección de platos versátiles para entradas, postres y botanas.'],
+  'platos-caoba':['Platos botaneros de caoba','Caoba','Piezas de tono rojizo profundo para botanas, dips o postres.'],
+  'bandejas-teka':['Bandejas de teka','Teka','Bandejas de servicio con asas, bordes elevados y acabado brillante.'],
+  'tazones-chactevita':['Tazones de chactevita','Chactevita','Tazones torneados de forma redondeada para servir o decorar.'],
+  'tablas-corte':['Tablas de corte','Dzalam, yaxnic y ciricote','Tablas robustas para cortar, servir quesos o presentar botanas.'],
+  'combinacion-platos':['Combinación de platos grandes','Maderas mixtas','Selección de piezas artesanales para servir y compartir.'],
+  'referencias-pendientes':['Piezas adicionales del catálogo','Por confirmar','Fotografías agrupadas pendientes de confirmar por producto y tipo de madera.'],
+  'proceso':['Proceso de tallado','Taller Woodnika','Trabajo artesanal en torno y preparación de las piezas.']
+};
+document.getElementById('galeria-grid').innerHTML = grupos.map(([id,imgs]) => { const [nombre,madera,desc]=catalogo[id]; return `<article class="galeria-card"><div class="galeria-main"><img src="imagenes/${imgs[0]}" alt="${nombre} de ${madera}"></div><div class="galeria-thumbs">${imgs.slice(0,7).map(img => `<img src="imagenes/${img}" alt="Vista adicional de ${nombre}">`).join('')}</div><div class="galeria-info"><div class="galeria-madera">Madera de ${madera}</div><h3>${nombre}</h3><p>${desc}</p></div></article>`; }).join('');
 </script>
 
 </body>
